@@ -163,28 +163,18 @@
         }
 
         .heatmap-day.level-0 {
-            background: #f3f4f6;
-            color: #9ca3af;
-        }
-
-        .heatmap-day.level-1 {
-            background: #fef3c7;
-            color: #92400e;
+            background: #ef4444;
+            color: white;
         }
 
         .heatmap-day.level-2 {
-            background: #86efac;
-            color: #14532d;
+            background: #f59e0b;
+            color: white;
         }
 
         .heatmap-day.level-3 {
             background: #10b981;
             color: white;
-        }
-
-        .heatmap-day.level-missed {
-            background: #fecaca;
-            color: #991b1b;
         }
 
         .heatmap-legend {
@@ -249,6 +239,29 @@
                 grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
                 gap: 3px;
             }
+
+            .upcoming-dose-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .medicine-info {
+                text-align: center;
+            }
+
+            .time-remaining {
+                text-align: center;
+            }
+
+            .medication-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
         }
 
         .tooltip {
@@ -261,6 +274,221 @@
             pointer-events: none;
             z-index: 1000;
             white-space: nowrap;
+        }
+
+        /* Upcoming Dose Card */
+        .upcoming-dose-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .upcoming-dose-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .upcoming-dose-header h2 {
+            font-size: 1.5rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .dose-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: #e0f2fe;
+            color: #0277bd;
+        }
+
+        .upcoming-dose-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .medicine-info {
+            text-align: left;
+        }
+
+        .medicine-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .medicine-dosage {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .dose-time {
+            text-align: center;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .time-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .time-remaining {
+            text-align: right;
+            font-size: 1.1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Medication Inventory */
+        .medication-inventory {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .medication-inventory h2 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .medication-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .medication-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .medication-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .medication-header h3 {
+            font-size: 1.1rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .medication-status {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .medication-status.good {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .medication-status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .medication-status.danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .medication-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detail-row .label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .detail-row .value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .pills-count {
+            color: #667eea !important;
+            font-weight: bold !important;
+        }
+
+        /* Adherence Summary */
+        .adherence-summary {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .summary-text {
+            margin-bottom: 25px;
+        }
+
+        .summary-main {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .summary-sub {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .summary-stats {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .summary-stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
         }
     </style>
 </head>
@@ -275,10 +503,29 @@
         <div id="error" class="error" style="display: none;"></div>
 
         <div id="dashboard" style="display: none;">
+            <!-- Upcoming Dose Card -->
+            <div class="upcoming-dose-card">
+                <div class="upcoming-dose-header">
+                    <h2>⏰ Next Dose</h2>
+                    <div class="dose-status" id="doseStatus">Loading...</div>
+                </div>
+                <div class="upcoming-dose-content">
+                    <div class="medicine-info">
+                        <div class="medicine-name" id="medicineName">Medicine Name</div>
+                        <div class="medicine-dosage" id="medicineDosage">Dosage</div>
+                    </div>
+                    <div class="dose-time">
+                        <div class="time-label">Take at:</div>
+                        <div class="time-value" id="nextDoseTime">--:--</div>
+                    </div>
+                    <div class="time-remaining" id="timeRemaining">--</div>
+                </div>
+            </div>
+
             <!-- Statistics Cards -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <h3>Total Doses</h3>
+                    <h3>Total Scheduled Doses</h3>
                     <div class="value" id="totalDoses">0</div>
                     <div class="subtext">Last 30 days</div>
                 </div>
@@ -314,6 +561,62 @@
                 </div>
             </div>
 
+            <!-- Medication Inventory -->
+            <div class="medication-inventory">
+                <h2>💊 Medication Inventory</h2>
+                <div class="medication-grid">
+                    <div class="medication-card">
+                        <div class="medication-header">
+                            <h3>Medicine A</h3>
+                            <div class="medication-status good">In Stock</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="detail-row">
+                                <span class="label">Dosage:</span>
+                                <span class="value">10mg</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Schedule:</span>
+                                <span class="value">3x daily</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Pills Remaining:</span>
+                                <span class="value pills-count">45</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Refill Needed:</span>
+                                <span class="value">In 15 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="medication-card">
+                        <div class="medication-header">
+                            <h3>Medicine B</h3>
+                            <div class="medication-status warning">Low Stock</div>
+                        </div>
+                        <div class="medication-details">
+                            <div class="detail-row">
+                                <span class="label">Dosage:</span>
+                                <span class="value">5mg</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Schedule:</span>
+                                <span class="value">2x daily</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Pills Remaining:</span>
+                                <span class="value pills-count">8</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="label">Refill Needed:</span>
+                                <span class="value">In 4 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Charts -->
             <div class="chart-grid">
                 <div class="chart-card">
@@ -324,9 +627,22 @@
                 </div>
 
                 <div class="chart-card">
-                    <h2>🥧 Adherence Overview</h2>
-                    <div class="chart-container">
-                        <canvas id="pieChart"></canvas>
+                    <h2>📈 Adherence Summary</h2>
+                    <div class="adherence-summary">
+                        <div class="summary-text" id="adherenceSummary">
+                            <div class="summary-main">Your adherence is up 5% this week!</div>
+                            <div class="summary-sub">Great job! Keep up the excellent work.</div>
+                        </div>
+                        <div class="summary-stats">
+                            <div class="summary-stat">
+                                <div class="stat-number" id="weeklyAdherence">85%</div>
+                                <div class="stat-label">This Week</div>
+                            </div>
+                            <div class="summary-stat">
+                                <div class="stat-number" id="monthlyAdherence">78%</div>
+                                <div class="stat-label">This Month</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -351,24 +667,16 @@
                 <div id="heatmapContainer" class="heatmap-grid"></div>
                 <div class="heatmap-legend">
                     <div class="legend-item">
-                        <div class="legend-color" style="background: #f3f4f6;"></div>
-                        <span>No doses</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color" style="background: #fef3c7;"></div>
-                        <span>1 dose</span>
-                    </div>
-                    <div class="legend-item">
-                        <div class="legend-color" style="background: #86efac;"></div>
-                        <span>2 doses</span>
-                    </div>
-                    <div class="legend-item">
                         <div class="legend-color" style="background: #10b981;"></div>
-                        <span>3 doses (complete)</span>
+                        <span>Perfect adherence</span>
                     </div>
                     <div class="legend-item">
-                        <div class="legend-color" style="background: #fecaca;"></div>
-                        <span>Missed doses</span>
+                        <div class="legend-color" style="background: #f59e0b;"></div>
+                        <span>Partial adherence</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ef4444;"></div>
+                        <span>No adherence</span>
                     </div>
                 </div>
             </div>
@@ -487,35 +795,32 @@
             });
         }
 
-        // Create pie chart for adherence
-        function createPieChart(stats) {
-            const ctx = document.getElementById('pieChart').getContext('2d');
+        // Update adherence summary
+        function updateAdherenceSummary(stats) {
+            const adherencePercentage = stats.adherence_percentage;
+            const summaryMain = document.querySelector('.summary-main');
+            const summarySub = document.querySelector('.summary-sub');
+            const weeklyAdherence = document.getElementById('weeklyAdherence');
+            const monthlyAdherence = document.getElementById('monthlyAdherence');
 
-            if (charts.pieChart) {
-                charts.pieChart.destroy();
+            // Generate motivational message based on adherence
+            if (adherencePercentage >= 90) {
+                summaryMain.textContent = "Excellent adherence! You're doing amazing!";
+                summarySub.textContent = "Keep up the fantastic work!";
+            } else if (adherencePercentage >= 75) {
+                summaryMain.textContent = "Good adherence! You're on track.";
+                summarySub.textContent = "A few improvements could make it even better.";
+            } else if (adherencePercentage >= 50) {
+                summaryMain.textContent = "Your adherence needs improvement.";
+                summarySub.textContent = "Try setting reminders to help stay consistent.";
+            } else {
+                summaryMain.textContent = "Let's work on improving your adherence.";
+                summarySub.textContent = "Consider talking to your healthcare provider.";
             }
 
-            charts.pieChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Doses Taken', 'Doses Missed'],
-                    datasets: [{
-                        data: [stats.doses_taken, stats.doses_missed],
-                        backgroundColor: ['#10b981', '#ef4444'],
-                        borderWidth: 0
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: true,
-                            position: 'bottom'
-                        }
-                    }
-                }
-            });
+            // Update percentage displays
+            weeklyAdherence.textContent = adherencePercentage + '%';
+            monthlyAdherence.textContent = adherencePercentage + '%';
         }
 
         // Create bar chart for daily compliance
@@ -618,7 +923,76 @@
             });
         }
 
-        // Create calendar heatmap
+        // Update upcoming dose card
+        function updateUpcomingDose() {
+            const now = new Date();
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            
+            // Sample medication schedule (you can make this dynamic)
+            const schedule = [
+                { time: '08:00', medicine: 'Medicine A', dosage: '10mg' },
+                { time: '14:00', medicine: 'Medicine A', dosage: '10mg' },
+                { time: '20:00', medicine: 'Medicine A', dosage: '10mg' }
+            ];
+            
+            // Find next dose
+            let nextDose = null;
+            for (const dose of schedule) {
+                const [hour, minute] = dose.time.split(':').map(Number);
+                const doseTime = hour * 60 + minute;
+                const currentTime = currentHour * 60 + currentMinute;
+                
+                if (doseTime > currentTime) {
+                    nextDose = dose;
+                    break;
+                }
+            }
+            
+            // If no dose found for today, use first dose of tomorrow
+            if (!nextDose) {
+                nextDose = schedule[0];
+            }
+            
+            // Update UI
+            document.getElementById('medicineName').textContent = nextDose.medicine;
+            document.getElementById('medicineDosage').textContent = nextDose.dosage;
+            document.getElementById('nextDoseTime').textContent = nextDose.time;
+            
+            // Calculate time remaining
+            const [nextHour, nextMinute] = nextDose.time.split(':').map(Number);
+            const nextDoseTime = new Date();
+            nextDoseTime.setHours(nextHour, nextMinute, 0, 0);
+            
+            // If it's tomorrow's dose, add a day
+            if (nextDoseTime < now) {
+                nextDoseTime.setDate(nextDoseTime.getDate() + 1);
+            }
+            
+            const timeDiff = nextDoseTime - now;
+            const hours = Math.floor(timeDiff / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            if (hours > 0) {
+                document.getElementById('timeRemaining').textContent = `${hours}h ${minutes}m`;
+            } else {
+                document.getElementById('timeRemaining').textContent = `${minutes}m`;
+            }
+            
+            // Update status
+            const statusElement = document.getElementById('doseStatus');
+            if (timeDiff < 30 * 60 * 1000) { // Less than 30 minutes
+                statusElement.textContent = 'Due Soon';
+                statusElement.style.background = '#ffebee';
+                statusElement.style.color = '#c62828';
+            } else {
+                statusElement.textContent = 'Scheduled';
+                statusElement.style.background = '#e0f2fe';
+                statusElement.style.color = '#0277bd';
+            }
+        }
+
+        // Create calendar heatmap with simplified colors
         function createHeatmap(dailyBreakdown) {
             const container = document.getElementById('heatmapContainer');
             container.innerHTML = '';
@@ -638,16 +1012,12 @@
                 const dayElement = document.createElement('div');
                 dayElement.className = 'heatmap-day';
                 
-                // Determine level based on doses taken
-                let level = 'level-0';
-                if (dayData.missed > 0) {
-                    level = 'level-missed';
-                } else if (dayData.taken === 3) {
-                    level = 'level-3';
-                } else if (dayData.taken === 2) {
-                    level = 'level-2';
-                } else if (dayData.taken === 1) {
-                    level = 'level-1';
+                // Simplified color system
+                let level = 'level-0'; // Red - No adherence
+                if (dayData.taken >= 3 && dayData.missed === 0) {
+                    level = 'level-3'; // Green - Perfect adherence
+                } else if (dayData.taken > 0) {
+                    level = 'level-2'; // Yellow - Partial adherence
                 }
                 
                 dayElement.classList.add(level);
@@ -668,8 +1038,9 @@
                 const data = await fetchData();
 
                 updateStatistics(data.statistics);
+                updateUpcomingDose();
+                updateAdherenceSummary(data.statistics);
                 createLineChart(data.dailyBreakdown);
-                createPieChart(data.statistics);
                 createBarChart(data.dailyBreakdown);
                 createRecentEventsChart(data.events);
                 createHeatmap(data.dailyBreakdown);
