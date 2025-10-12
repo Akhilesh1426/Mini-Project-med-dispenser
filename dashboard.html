@@ -254,18 +254,34 @@
                 text-align: center;
             }
 
-            .summary-grid {
-                grid-template-columns: 1fr;
+            .summary-section .summary-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .summary-toggle {
+                align-self: stretch;
+                justify-content: center;
+            }
+
+            .toggle-btn {
+                flex: 1;
+                text-align: center;
             }
 
             .comparison-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
+                grid-template-columns: 1fr;
+                gap: 10px;
+                text-align: center;
             }
 
             .comparison-values {
-                align-self: flex-end;
+                justify-self: center;
+            }
+
+            .comparison-change {
+                justify-self: center;
             }
 
         }
@@ -402,27 +418,63 @@
             color: #666;
         }
 
-        /* Weekly & Monthly Summary */
+        /* Performance Summary */
         .summary-section {
             background: white;
             border-radius: 15px;
-            padding: 25px;
+            padding: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             margin-bottom: 30px;
         }
 
-        .summary-section h2 {
-            font-size: 1.3rem;
-            color: #333;
+        .summary-section .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
+            padding-bottom: 15px;
             border-bottom: 2px solid #667eea;
-            padding-bottom: 10px;
         }
 
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 20px;
+        .summary-section .summary-header h2 {
+            font-size: 1.3rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .summary-toggle {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 25px;
+            padding: 4px;
+            border: 1px solid #e9ecef;
+        }
+
+        .toggle-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .toggle-btn:hover:not(.active) {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .summary-content {
+            width: 100%;
         }
 
         .summary-card {
@@ -432,7 +484,7 @@
             border: 1px solid #e9ecef;
         }
 
-        .summary-header {
+        .summary-subheader {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -441,7 +493,7 @@
             border-bottom: 1px solid #dee2e6;
         }
 
-        .summary-header h3 {
+        .summary-subheader h3 {
             font-size: 1.1rem;
             color: #333;
             margin: 0;
@@ -455,17 +507,23 @@
             border-radius: 12px;
         }
 
-        .summary-content {
+        .summary-data {
             display: flex;
             flex-direction: column;
             gap: 15px;
         }
 
         .comparison-item {
-            display: flex;
-            justify-content: space-between;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            padding: 10px 0;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .comparison-item:last-child {
+            border-bottom: none;
         }
 
         .comparison-label {
@@ -479,6 +537,7 @@
             align-items: center;
             gap: 8px;
             font-size: 0.9rem;
+            justify-self: center;
         }
 
         .current-value {
@@ -500,10 +559,11 @@
         .comparison-change {
             font-size: 0.8rem;
             font-weight: bold;
-            padding: 4px 8px;
-            border-radius: 12px;
-            min-width: 50px;
+            padding: 6px 12px;
+            border-radius: 15px;
+            min-width: 60px;
             text-align: center;
+            justify-self: end;
         }
 
         .comparison-change.positive {
@@ -586,17 +646,24 @@
                 </div>
             </div>
 
-            <!-- Weekly & Monthly Summary -->
+            <!-- Performance Summary -->
             <div class="summary-section">
-                <h2>📈 Performance Summary</h2>
-                <div class="summary-grid">
-                    <!-- Weekly Summary -->
+                <div class="summary-header">
+                    <h2>📈 Performance Summary</h2>
+                    <div class="summary-toggle">
+                        <button class="toggle-btn active" id="weekToggle" onclick="switchPeriod('week')">Week</button>
+                        <button class="toggle-btn" id="monthToggle" onclick="switchPeriod('month')">Month</button>
+                    </div>
+                </div>
+                
+                <!-- Weekly Summary -->
+                <div class="summary-content" id="weekSummary">
                     <div class="summary-card">
-                        <div class="summary-header">
+                        <div class="summary-subheader">
                             <h3>📅 This Week vs Last Week</h3>
                             <div class="summary-period">7 days</div>
                         </div>
-                        <div class="summary-content">
+                        <div class="summary-data">
                             <div class="comparison-item">
                                 <div class="comparison-label">Doses Taken</div>
                                 <div class="comparison-values">
@@ -626,14 +693,16 @@
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Monthly Summary -->
+                <!-- Monthly Summary -->
+                <div class="summary-content" id="monthSummary" style="display: none;">
                     <div class="summary-card">
-                        <div class="summary-header">
+                        <div class="summary-subheader">
                             <h3>📊 This Month vs Last Month</h3>
                             <div class="summary-period">30 days</div>
                         </div>
-                        <div class="summary-content">
+                        <div class="summary-data">
                             <div class="comparison-item">
                                 <div class="comparison-label">Doses Taken</div>
                                 <div class="comparison-values">
@@ -958,6 +1027,26 @@
                     }
                 }
             });
+        }
+
+        // Switch between week and month views
+        function switchPeriod(period) {
+            const weekToggle = document.getElementById('weekToggle');
+            const monthToggle = document.getElementById('monthToggle');
+            const weekSummary = document.getElementById('weekSummary');
+            const monthSummary = document.getElementById('monthSummary');
+
+            if (period === 'week') {
+                weekToggle.classList.add('active');
+                monthToggle.classList.remove('active');
+                weekSummary.style.display = 'block';
+                monthSummary.style.display = 'none';
+            } else {
+                weekToggle.classList.remove('active');
+                monthToggle.classList.add('active');
+                weekSummary.style.display = 'none';
+                monthSummary.style.display = 'block';
+            }
         }
 
         // Update weekly and monthly summary
