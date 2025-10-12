@@ -254,8 +254,18 @@
                 text-align: center;
             }
 
-            .medication-grid {
+            .summary-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .comparison-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .comparison-values {
+                align-self: flex-end;
             }
 
         }
@@ -350,98 +360,6 @@
             font-weight: 500;
         }
 
-        /* Medication Inventory */
-        .medication-inventory {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            margin-bottom: 30px;
-        }
-
-        .medication-inventory h2 {
-            font-size: 1.3rem;
-            color: #333;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 10px;
-        }
-
-        .medication-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .medication-card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 20px;
-            border: 1px solid #e9ecef;
-        }
-
-        .medication-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .medication-header h3 {
-            font-size: 1.1rem;
-            color: #333;
-            margin: 0;
-        }
-
-        .medication-status {
-            padding: 4px 12px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .medication-status.good {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .medication-status.warning {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .medication-status.danger {
-            background: #f8d7da;
-            color: #721c24;
-        }
-
-        .medication-details {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .detail-row .label {
-            font-size: 0.9rem;
-            color: #666;
-        }
-
-        .detail-row .value {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #333;
-        }
-
-        .pills-count {
-            color: #667eea !important;
-            font-weight: bold !important;
-        }
 
         /* Recent Events Log */
         .recent-events-log {
@@ -482,6 +400,120 @@
         .event-time {
             font-size: 0.85rem;
             color: #666;
+        }
+
+        /* Weekly & Monthly Summary */
+        .summary-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .summary-section h2 {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .summary-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .summary-header h3 {
+            font-size: 1.1rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .summary-period {
+            font-size: 0.8rem;
+            color: #666;
+            background: #e9ecef;
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        .summary-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .comparison-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .comparison-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .comparison-values {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .current-value {
+            font-weight: bold;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .vs {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        .previous-value {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .comparison-change {
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 12px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .comparison-change.positive {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .comparison-change.negative {
+            background: #f8d7da;
+            color: #721c24;
         }
     </style>
 </head>
@@ -554,56 +586,80 @@
                 </div>
             </div>
 
-            <!-- Medication Inventory -->
-            <div class="medication-inventory">
-                <h2>💊 Medication Inventory</h2>
-                <div class="medication-grid">
-                    <div class="medication-card">
-                        <div class="medication-header">
-                            <h3>Medicine A</h3>
-                            <div class="medication-status good">In Stock</div>
+            <!-- Weekly & Monthly Summary -->
+            <div class="summary-section">
+                <h2>📈 Performance Summary</h2>
+                <div class="summary-grid">
+                    <!-- Weekly Summary -->
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>📅 This Week vs Last Week</h3>
+                            <div class="summary-period">7 days</div>
                         </div>
-                        <div class="medication-details">
-                            <div class="detail-row">
-                                <span class="label">Dosage:</span>
-                                <span class="value">10mg</span>
+                        <div class="summary-content">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Doses Taken</div>
+                                <div class="comparison-values">
+                                    <span class="current-value" id="thisWeekTaken">12</span>
+                                    <span class="vs">vs</span>
+                                    <span class="previous-value" id="lastWeekTaken">15</span>
+                                </div>
+                                <div class="comparison-change negative" id="takenChange">-20%</div>
                             </div>
-                            <div class="detail-row">
-                                <span class="label">Schedule:</span>
-                                <span class="value">3x daily</span>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Adherence Rate</div>
+                                <div class="comparison-values">
+                                    <span class="current-value" id="thisWeekAdherence">80%</span>
+                                    <span class="vs">vs</span>
+                                    <span class="previous-value" id="lastWeekAdherence">85%</span>
+                                </div>
+                                <div class="comparison-change negative" id="adherenceChange">-5%</div>
                             </div>
-                            <div class="detail-row">
-                                <span class="label">Pills Remaining:</span>
-                                <span class="value pills-count">45</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="label">Refill Needed:</span>
-                                <span class="value">In 15 days</span>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Missed Doses</div>
+                                <div class="comparison-values">
+                                    <span class="current-value" id="thisWeekMissed">3</span>
+                                    <span class="vs">vs</span>
+                                    <span class="previous-value" id="lastWeekMissed">0</span>
+                                </div>
+                                <div class="comparison-change negative" id="missedChange">+3</div>
                             </div>
                         </div>
                     </div>
-                    
-                    <div class="medication-card">
-                        <div class="medication-header">
-                            <h3>Medicine B</h3>
-                            <div class="medication-status warning">Low Stock</div>
+
+                    <!-- Monthly Summary -->
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h3>📊 This Month vs Last Month</h3>
+                            <div class="summary-period">30 days</div>
                         </div>
-                        <div class="medication-details">
-                            <div class="detail-row">
-                                <span class="label">Dosage:</span>
-                                <span class="value">5mg</span>
+                        <div class="summary-content">
+                            <div class="comparison-item">
+                                <div class="comparison-label">Doses Taken</div>
+                                <div class="comparison-values">
+                                    <span class="current-value" id="thisMonthTaken">45</span>
+                                    <span class="vs">vs</span>
+                                    <span class="previous-value" id="lastMonthTaken">42</span>
+                                </div>
+                                <div class="comparison-change positive" id="monthTakenChange">+7%</div>
                             </div>
-                            <div class="detail-row">
-                                <span class="label">Schedule:</span>
-                                <span class="value">2x daily</span>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Adherence Rate</div>
+                                <div class="comparison-values">
+                                    <span class="current-value" id="thisMonthAdherence">78%</span>
+                                    <span class="vs">vs</span>
+                                    <span class="previous-value" id="lastMonthAdherence">75%</span>
+                                </div>
+                                <div class="comparison-change positive" id="monthAdherenceChange">+3%</div>
                             </div>
-                            <div class="detail-row">
-                                <span class="label">Pills Remaining:</span>
-                                <span class="value pills-count">8</span>
-                            </div>
-                            <div class="detail-row">
-                                <span class="label">Refill Needed:</span>
-                                <span class="value">In 4 days</span>
+                            <div class="comparison-item">
+                                <div class="comparison-label">Missed Doses</div>
+                                <div class="comparison-values">
+                                    <span class="current-value" id="thisMonthMissed">12</span>
+                                    <span class="vs">vs</span>
+                                    <span class="previous-value" id="lastMonthMissed">15</span>
+                                </div>
+                                <div class="comparison-change positive" id="monthMissedChange">-20%</div>
                             </div>
                         </div>
                     </div>
@@ -904,6 +960,80 @@
             });
         }
 
+        // Update weekly and monthly summary
+        function updateSummaryData(stats) {
+            // Sample data - you can replace this with real API calls
+            const weeklyData = {
+                thisWeek: {
+                    taken: 12,
+                    missed: 3,
+                    adherence: 80
+                },
+                lastWeek: {
+                    taken: 15,
+                    missed: 0,
+                    adherence: 85
+                }
+            };
+
+            const monthlyData = {
+                thisMonth: {
+                    taken: 45,
+                    missed: 12,
+                    adherence: 78
+                },
+                lastMonth: {
+                    taken: 42,
+                    missed: 15,
+                    adherence: 75
+                }
+            };
+
+            // Update weekly data
+            document.getElementById('thisWeekTaken').textContent = weeklyData.thisWeek.taken;
+            document.getElementById('lastWeekTaken').textContent = weeklyData.lastWeek.taken;
+            document.getElementById('thisWeekAdherence').textContent = weeklyData.thisWeek.adherence + '%';
+            document.getElementById('lastWeekAdherence').textContent = weeklyData.lastWeek.adherence + '%';
+            document.getElementById('thisWeekMissed').textContent = weeklyData.thisWeek.missed;
+            document.getElementById('lastWeekMissed').textContent = weeklyData.lastWeek.missed;
+
+            // Calculate and update weekly changes
+            const takenChange = ((weeklyData.thisWeek.taken - weeklyData.lastWeek.taken) / weeklyData.lastWeek.taken * 100).toFixed(0);
+            const adherenceChange = weeklyData.thisWeek.adherence - weeklyData.lastWeek.adherence;
+            const missedChange = weeklyData.thisWeek.missed - weeklyData.lastWeek.missed;
+
+            document.getElementById('takenChange').textContent = (takenChange > 0 ? '+' : '') + takenChange + '%';
+            document.getElementById('takenChange').className = 'comparison-change ' + (takenChange >= 0 ? 'positive' : 'negative');
+            
+            document.getElementById('adherenceChange').textContent = (adherenceChange > 0 ? '+' : '') + adherenceChange + '%';
+            document.getElementById('adherenceChange').className = 'comparison-change ' + (adherenceChange >= 0 ? 'positive' : 'negative');
+            
+            document.getElementById('missedChange').textContent = (missedChange > 0 ? '+' : '') + missedChange;
+            document.getElementById('missedChange').className = 'comparison-change ' + (missedChange <= 0 ? 'positive' : 'negative');
+
+            // Update monthly data
+            document.getElementById('thisMonthTaken').textContent = monthlyData.thisMonth.taken;
+            document.getElementById('lastMonthTaken').textContent = monthlyData.lastMonth.taken;
+            document.getElementById('thisMonthAdherence').textContent = monthlyData.thisMonth.adherence + '%';
+            document.getElementById('lastMonthAdherence').textContent = monthlyData.lastMonth.adherence + '%';
+            document.getElementById('thisMonthMissed').textContent = monthlyData.thisMonth.missed;
+            document.getElementById('lastMonthMissed').textContent = monthlyData.lastMonth.missed;
+
+            // Calculate and update monthly changes
+            const monthTakenChange = ((monthlyData.thisMonth.taken - monthlyData.lastMonth.taken) / monthlyData.lastMonth.taken * 100).toFixed(0);
+            const monthAdherenceChange = monthlyData.thisMonth.adherence - monthlyData.lastMonth.adherence;
+            const monthMissedChange = ((monthlyData.thisMonth.missed - monthlyData.lastMonth.missed) / monthlyData.lastMonth.missed * 100).toFixed(0);
+
+            document.getElementById('monthTakenChange').textContent = (monthTakenChange > 0 ? '+' : '') + monthTakenChange + '%';
+            document.getElementById('monthTakenChange').className = 'comparison-change ' + (monthTakenChange >= 0 ? 'positive' : 'negative');
+            
+            document.getElementById('monthAdherenceChange').textContent = (monthAdherenceChange > 0 ? '+' : '') + monthAdherenceChange + '%';
+            document.getElementById('monthAdherenceChange').className = 'comparison-change ' + (monthAdherenceChange >= 0 ? 'positive' : 'negative');
+            
+            document.getElementById('monthMissedChange').textContent = (monthMissedChange > 0 ? '+' : '') + monthMissedChange + '%';
+            document.getElementById('monthMissedChange').className = 'comparison-change ' + (monthMissedChange <= 0 ? 'positive' : 'negative');
+        }
+
         // Update next scheduled event card
         function updateNextScheduledEvent() {
             const now = new Date();
@@ -1021,6 +1151,7 @@
 
                 updateStatistics(data.statistics);
                 updateNextScheduledEvent();
+                updateSummaryData(data.statistics);
                 createLineChart(data.dailyBreakdown);
                 createBarChart(data.dailyBreakdown);
                 createHeatmap(data.dailyBreakdown);
@@ -1041,3 +1172,4 @@
     </script>
 </body>
 </html>
+
