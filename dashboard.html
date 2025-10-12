@@ -240,13 +240,13 @@
                 gap: 3px;
             }
 
-            .upcoming-dose-content {
+            .next-event-content {
                 grid-template-columns: 1fr;
                 gap: 15px;
                 text-align: center;
             }
 
-            .medicine-info {
+            .event-info {
                 text-align: center;
             }
 
@@ -258,10 +258,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .summary-stats {
-                flex-direction: column;
-                gap: 15px;
-            }
         }
 
         .tooltip {
@@ -276,8 +272,8 @@
             white-space: nowrap;
         }
 
-        /* Upcoming Dose Card */
-        .upcoming-dose-card {
+        /* Next Scheduled Event Card */
+        .next-event-card {
             background: white;
             border-radius: 15px;
             padding: 25px;
@@ -286,20 +282,20 @@
             border-left: 5px solid #667eea;
         }
 
-        .upcoming-dose-header {
+        .next-event-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
         }
 
-        .upcoming-dose-header h2 {
+        .next-event-header h2 {
             font-size: 1.5rem;
             color: #333;
             margin: 0;
         }
 
-        .dose-status {
+        .event-status {
             padding: 8px 16px;
             border-radius: 20px;
             font-size: 0.9rem;
@@ -308,30 +304,30 @@
             color: #0277bd;
         }
 
-        .upcoming-dose-content {
+        .next-event-content {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             gap: 20px;
             align-items: center;
         }
 
-        .medicine-info {
+        .event-info {
             text-align: left;
         }
 
-        .medicine-name {
+        .event-type {
             font-size: 1.3rem;
             font-weight: bold;
             color: #333;
             margin-bottom: 5px;
         }
 
-        .medicine-dosage {
+        .event-description {
             font-size: 1rem;
             color: #666;
         }
 
-        .dose-time {
+        .event-time {
             text-align: center;
         }
 
@@ -447,47 +443,44 @@
             font-weight: bold !important;
         }
 
-        /* Adherence Summary */
-        .adherence-summary {
+        /* Recent Events Log */
+        .recent-events-log {
             padding: 20px;
-            text-align: center;
+            max-height: 300px;
+            overflow-y: auto;
         }
 
-        .summary-text {
-            margin-bottom: 25px;
-        }
-
-        .summary-main {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 8px;
-        }
-
-        .summary-sub {
-            font-size: 1rem;
-            color: #666;
-        }
-
-        .summary-stats {
+        .event-log-item {
             display: flex;
-            justify-content: space-around;
-            gap: 20px;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
         }
 
-        .summary-stat {
+        .event-log-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-icon {
+            font-size: 1.5rem;
+            width: 30px;
             text-align: center;
         }
 
-        .stat-number {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 5px;
+        .event-details {
+            flex: 1;
         }
 
-        .stat-label {
-            font-size: 0.9rem;
+        .event-action {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .event-time {
+            font-size: 0.85rem;
             color: #666;
         }
     </style>
@@ -503,20 +496,20 @@
         <div id="error" class="error" style="display: none;"></div>
 
         <div id="dashboard" style="display: none;">
-            <!-- Upcoming Dose Card -->
-            <div class="upcoming-dose-card">
-                <div class="upcoming-dose-header">
-                    <h2>⏰ Next Dose</h2>
-                    <div class="dose-status" id="doseStatus">Loading...</div>
+            <!-- Next Scheduled Event Card -->
+            <div class="next-event-card">
+                <div class="next-event-header">
+                    <h2>⏰ Next Scheduled Event</h2>
+                    <div class="event-status" id="eventStatus">Loading...</div>
                 </div>
-                <div class="upcoming-dose-content">
-                    <div class="medicine-info">
-                        <div class="medicine-name" id="medicineName">Medicine Name</div>
-                        <div class="medicine-dosage" id="medicineDosage">Dosage</div>
+                <div class="next-event-content">
+                    <div class="event-info">
+                        <div class="event-type" id="eventType">Next Dose</div>
+                        <div class="event-description" id="eventDescription">Dispenser will activate</div>
                     </div>
-                    <div class="dose-time">
-                        <div class="time-label">Take at:</div>
-                        <div class="time-value" id="nextDoseTime">--:--</div>
+                    <div class="event-time">
+                        <div class="time-label">Scheduled for:</div>
+                        <div class="time-value" id="nextEventTime">--:--</div>
                     </div>
                     <div class="time-remaining" id="timeRemaining">--</div>
                 </div>
@@ -525,9 +518,9 @@
             <!-- Statistics Cards -->
             <div class="stats-grid">
                 <div class="stat-card">
-                    <h3>Total Scheduled Doses</h3>
+                    <h3>Scheduled Doses Today</h3>
                     <div class="value" id="totalDoses">0</div>
-                    <div class="subtext">Last 30 days</div>
+                    <div class="subtext">Daily goal</div>
                 </div>
 
                 <div class="stat-card success">
@@ -626,25 +619,6 @@
                     </div>
                 </div>
 
-                <div class="chart-card">
-                    <h2>📈 Adherence Summary</h2>
-                    <div class="adherence-summary">
-                        <div class="summary-text" id="adherenceSummary">
-                            <div class="summary-main">Your adherence is up 5% this week!</div>
-                            <div class="summary-sub">Great job! Keep up the excellent work.</div>
-                        </div>
-                        <div class="summary-stats">
-                            <div class="summary-stat">
-                                <div class="stat-number" id="weeklyAdherence">85%</div>
-                                <div class="stat-label">This Week</div>
-                            </div>
-                            <div class="summary-stat">
-                                <div class="stat-number" id="monthlyAdherence">78%</div>
-                                <div class="stat-label">This Month</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="chart-card">
                     <h2>📈 Daily Compliance</h2>
@@ -655,8 +629,42 @@
 
                 <div class="chart-card">
                     <h2>📅 Recent Events</h2>
-                    <div class="chart-container">
-                        <canvas id="recentEventsChart"></canvas>
+                    <div class="recent-events-log">
+                        <div class="event-log-item">
+                            <div class="event-icon">💊</div>
+                            <div class="event-details">
+                                <div class="event-action">Dose Dispensed</div>
+                                <div class="event-time">Today, 8:05 AM</div>
+                            </div>
+                        </div>
+                        <div class="event-log-item">
+                            <div class="event-icon">⚠️</div>
+                            <div class="event-details">
+                                <div class="event-action">Scheduled Dose Missed</div>
+                                <div class="event-time">Today, 9:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="event-log-item">
+                            <div class="event-icon">✅</div>
+                            <div class="event-details">
+                                <div class="event-action">Device Connection Verified</div>
+                                <div class="event-time">Today, 7:30 AM</div>
+                            </div>
+                        </div>
+                        <div class="event-log-item">
+                            <div class="event-icon">💊</div>
+                            <div class="event-details">
+                                <div class="event-action">Dose Dispensed</div>
+                                <div class="event-time">Yesterday, 2:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="event-log-item">
+                            <div class="event-icon">🔔</div>
+                            <div class="event-details">
+                                <div class="event-action">Refill Reminder Sent</div>
+                                <div class="event-time">Yesterday, 11:00 PM</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -668,15 +676,15 @@
                 <div class="heatmap-legend">
                     <div class="legend-item">
                         <div class="legend-color" style="background: #10b981;"></div>
-                        <span>Perfect adherence</span>
+                        <span>Complete</span>
                     </div>
                     <div class="legend-item">
                         <div class="legend-color" style="background: #f59e0b;"></div>
-                        <span>Partial adherence</span>
+                        <span>Partial</span>
                     </div>
                     <div class="legend-item">
                         <div class="legend-color" style="background: #ef4444;"></div>
-                        <span>No adherence</span>
+                        <span>Missed</span>
                     </div>
                 </div>
             </div>
@@ -795,33 +803,6 @@
             });
         }
 
-        // Update adherence summary
-        function updateAdherenceSummary(stats) {
-            const adherencePercentage = stats.adherence_percentage;
-            const summaryMain = document.querySelector('.summary-main');
-            const summarySub = document.querySelector('.summary-sub');
-            const weeklyAdherence = document.getElementById('weeklyAdherence');
-            const monthlyAdherence = document.getElementById('monthlyAdherence');
-
-            // Generate motivational message based on adherence
-            if (adherencePercentage >= 90) {
-                summaryMain.textContent = "Excellent adherence! You're doing amazing!";
-                summarySub.textContent = "Keep up the fantastic work!";
-            } else if (adherencePercentage >= 75) {
-                summaryMain.textContent = "Good adherence! You're on track.";
-                summarySub.textContent = "A few improvements could make it even better.";
-            } else if (adherencePercentage >= 50) {
-                summaryMain.textContent = "Your adherence needs improvement.";
-                summarySub.textContent = "Try setting reminders to help stay consistent.";
-            } else {
-                summaryMain.textContent = "Let's work on improving your adherence.";
-                summarySub.textContent = "Consider talking to your healthcare provider.";
-            }
-
-            // Update percentage displays
-            weeklyAdherence.textContent = adherencePercentage + '%';
-            monthlyAdherence.textContent = adherencePercentage + '%';
-        }
 
         // Create bar chart for daily compliance
         function createBarChart(dailyBreakdown) {
@@ -923,53 +904,54 @@
             });
         }
 
-        // Update upcoming dose card
-        function updateUpcomingDose() {
+        // Update next scheduled event card
+        function updateNextScheduledEvent() {
             const now = new Date();
             const currentHour = now.getHours();
             const currentMinute = now.getMinutes();
             
-            // Sample medication schedule (you can make this dynamic)
+            // Sample dispenser schedule (you can make this dynamic)
             const schedule = [
-                { time: '08:00', medicine: 'Medicine A', dosage: '10mg' },
-                { time: '14:00', medicine: 'Medicine A', dosage: '10mg' },
-                { time: '20:00', medicine: 'Medicine A', dosage: '10mg' }
+                { time: '08:00', type: 'Next Dose', description: 'Dispenser will activate' },
+                { time: '14:00', type: 'Next Dose', description: 'Dispenser will activate' },
+                { time: '20:00', type: 'Next Dose', description: 'Dispenser will activate' },
+                { time: '23:00', type: 'Refill Reminder', description: 'Buzzer will sound' }
             ];
             
-            // Find next dose
-            let nextDose = null;
-            for (const dose of schedule) {
-                const [hour, minute] = dose.time.split(':').map(Number);
-                const doseTime = hour * 60 + minute;
+            // Find next event
+            let nextEvent = null;
+            for (const event of schedule) {
+                const [hour, minute] = event.time.split(':').map(Number);
+                const eventTime = hour * 60 + minute;
                 const currentTime = currentHour * 60 + currentMinute;
                 
-                if (doseTime > currentTime) {
-                    nextDose = dose;
+                if (eventTime > currentTime) {
+                    nextEvent = event;
                     break;
                 }
             }
             
-            // If no dose found for today, use first dose of tomorrow
-            if (!nextDose) {
-                nextDose = schedule[0];
+            // If no event found for today, use first event of tomorrow
+            if (!nextEvent) {
+                nextEvent = schedule[0];
             }
             
             // Update UI
-            document.getElementById('medicineName').textContent = nextDose.medicine;
-            document.getElementById('medicineDosage').textContent = nextDose.dosage;
-            document.getElementById('nextDoseTime').textContent = nextDose.time;
+            document.getElementById('eventType').textContent = nextEvent.type;
+            document.getElementById('eventDescription').textContent = nextEvent.description;
+            document.getElementById('nextEventTime').textContent = nextEvent.time;
             
             // Calculate time remaining
-            const [nextHour, nextMinute] = nextDose.time.split(':').map(Number);
-            const nextDoseTime = new Date();
-            nextDoseTime.setHours(nextHour, nextMinute, 0, 0);
+            const [nextHour, nextMinute] = nextEvent.time.split(':').map(Number);
+            const nextEventTime = new Date();
+            nextEventTime.setHours(nextHour, nextMinute, 0, 0);
             
-            // If it's tomorrow's dose, add a day
-            if (nextDoseTime < now) {
-                nextDoseTime.setDate(nextDoseTime.getDate() + 1);
+            // If it's tomorrow's event, add a day
+            if (nextEventTime < now) {
+                nextEventTime.setDate(nextEventTime.getDate() + 1);
             }
             
-            const timeDiff = nextDoseTime - now;
+            const timeDiff = nextEventTime - now;
             const hours = Math.floor(timeDiff / (1000 * 60 * 60));
             const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
             
@@ -980,7 +962,7 @@
             }
             
             // Update status
-            const statusElement = document.getElementById('doseStatus');
+            const statusElement = document.getElementById('eventStatus');
             if (timeDiff < 30 * 60 * 1000) { // Less than 30 minutes
                 statusElement.textContent = 'Due Soon';
                 statusElement.style.background = '#ffebee';
@@ -1038,11 +1020,9 @@
                 const data = await fetchData();
 
                 updateStatistics(data.statistics);
-                updateUpcomingDose();
-                updateAdherenceSummary(data.statistics);
+                updateNextScheduledEvent();
                 createLineChart(data.dailyBreakdown);
                 createBarChart(data.dailyBreakdown);
-                createRecentEventsChart(data.events);
                 createHeatmap(data.dailyBreakdown);
 
                 document.getElementById('loading').style.display = 'none';
