@@ -1207,8 +1207,10 @@
             }
 
             days.forEach(date => {
-                const dateStr = date.toISOString().split('T')[0];
-                const dayData = dailyBreakdown[dateStr] || { taken: 0, missed: 0 };
+                // Use local date as key (avoid UTC shift mismatches)
+                const pad = n => String(n).padStart(2, '0');
+                const localKey = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+                const dayData = dailyBreakdown[localKey] || { taken: 0, missed: 0 };
                 
                 const dayElement = document.createElement('div');
                 dayElement.className = 'heatmap-day';
